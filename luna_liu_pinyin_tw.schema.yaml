@@ -1,0 +1,54 @@
+# Rime schema
+# encoding: utf-8
+
+__include: luna_pinyin.schema:/
+
+schema:
+  schema_id: luna_liu_pinyin_tw
+  name: 朙月蝦拼
+  version: '0.21'
+  author:
+    - 佛振 <chen.sst@gmail.com>
+    - Jimmy Wu <wmt@wmt35.idv.tw>
+  description: |
+    朙月拼音，輸出臺灣字形。已加入嘸蝦米（liu_phrase）並設為較高優先權。
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [中文, 西文]
+  - name: full_shape
+    states: [半角, 全角]
+  - name: ascii_punct
+    states: [。，, ．，]
+  - name: zh_tw
+    reset: 1
+    # 啓用opencc字形轉換，但不在選單中顯示
+
+engine:
+  # 插入嘸蝦米 table_translator，並放在拼音 script_translator 之前
+  translators:
+    - table_translator@liu_phrase # 嘸蝦米優先
+    - script_translator # 朙月拼音
+    - punct_translator
+
+# 允許嘸蝦米按鍵（形碼常用的 , . [ ] ;）
+speller:
+  alphabet: "abcdefghijklmnopqrstuvwxyzv',.[];"
+  delimiter: " '"
+
+translator:
+  prism: luna_pinyin_tw
+
+# 嘸蝦米字典設定
+liu_phrase:
+  dictionary: ''
+  user_dict: liu_phrase
+  db_class: stabledb
+  enable_completion: false
+  enable_sentence: false
+  initial_quality: 1
+
+simplifier:
+  opencc_config: t2tw.json
+  option_name: zh_tw

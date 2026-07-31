@@ -1,0 +1,161 @@
+# Rime schema
+# encoding: utf-8
+
+schema:
+  schema_id: double_liu_pinyin_flypy
+  name: 小鶴蝦拼
+  version: '0.2'
+  author:
+    - 佛振 <chen.sst@gmail.com>
+    - Jimmy Wu <wmt@wmt35.idv.tw>
+  description: |
+    小鶴雙拼蝦拼方案。
+    《嘸蝦米+小鶴雙拼混打》
+    修改佛振小鶴雙拼加入嘸蝦米字碼和注音反查
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [中文, En]
+  - name: full_shape
+    states: [半角, 全角]
+  - name: zh_hant_tw
+    reset: 1
+  - name: simplification
+    reset: 0
+    states: [繁體, 简体]
+  - name: ascii_punct
+    states: [。，, ．，]
+
+engine:
+  processors:
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - 'table_translator@custom_phrase'
+    - 'table_translator@liu_phrase'
+    - punct_translator
+    - script_translator
+  filters:
+    - simplifier@zh_hant_tw
+    - simplifier
+    - uniquifier
+    - reverse_lookup_filter
+
+menu:
+  alternative_select_keys: '0123456789'
+
+simplifier:
+  tip: all
+
+zh_hant_tw:
+  option_name: zh_hant_tw
+  opencc_config: t2tw.json
+  tips: none
+  excluded_types: [reverse_lookup, completion]
+
+liu_phrase:
+  dictionary: ''
+  user_dict: liu_phrase
+  db_class: stabledb
+  enable_completion: false
+  enable_sentence: false
+  initial_quality: 1
+
+custom_phrase:
+  dictionary: ''
+  user_dict: custom_phrase
+  db_class: stabledb
+  enable_completion: false
+  enable_sentence: false
+  initial_quality: 1
+
+speller:
+  alphabet: 'zyxwvutsrqponmlkjihgfedcba,.[]S;'
+  delimiter: " '"
+  algebra:
+    - erase/^xx$/
+    - derive/^([jqxy])u$/$1v/
+    - derive/^([aoe])([ioun])$/$1$1$2/
+    - xform/^([aoe])(ng)?$/$1$1$2/
+    - xform/iu$/Q/
+    - xform/(.)ei$/$1W/
+    - xform/uan$/R/
+    - xform/[uv]e$/T/
+    - xform/un$/Y/
+    - xform/^sh/U/
+    - xform/^ch/I/
+    - xform/^zh/V/
+    - xform/uo$/O/
+    - xform/ie$/P/
+    - xform/i?ong$/S/
+    - xform/ing$|uai$/K/
+    - xform/(.)ai$/$1D/
+    - xform/(.)en$/$1F/
+    - xform/(.)eng$/$1G/
+    - xform/[iu]ang$/L/
+    - xform/(.)ang$/$1H/
+    - xform/ian$/M/
+    - xform/(.)an$/$1J/
+    - xform/(.)ou$/$1Z/
+    - xform/[iu]a$/X/
+    - xform/iao$/N/
+    - xform/(.)ao$/$1C/
+    - xform/ui$/V/
+    - xform/in$/B/
+    - xlit/QWRTYUIOPSDFGHJKLZXCVBNM/qwrtyuiopsdfghjklzxcvbnm/
+    #- abbrev/^(.).+$/$1/
+
+punctuator:
+  import_preset: default
+
+key_binder:
+  import_preset: default
+
+recognizer:
+  import_preset: default
+
+reverse_lookup:
+  dictionary: terra_pinyin
+  prism: bopomofo_tw
+  comment_format:
+    - 'xform/e?r5$/er5/'
+    - 'xform/iu/iou/'
+    - 'xform/ui/uei/'
+    - 'xform/ong/ung/'
+    - 'xform/yi?/i/'
+    - 'xform/wu?/u/'
+    - 'xform/iu/v/'
+    - 'xform/([jqx])u/$1v/'
+    - 'xform/([iuv])n/$1en/'
+    - 'xform/zh/Z/'
+    - 'xform/ch/C/'
+    - 'xform/sh/S/'
+    - 'xform/ai/A/'
+    - 'xform/ei/I/'
+    - 'xform/ao/O/'
+    - 'xform/ou/U/'
+    - 'xform/ang/K/'
+    - 'xform/eng/G/'
+    - 'xform/an/M/'
+    - 'xform/en/N/'
+    - 'xform/er/R/'
+    - 'xform/eh/E/'
+    - 'xform/([iv])e/$1E/'
+    - 'xform/1//'
+    - 'xlit|bpmfdtnlgkhjqxZCSrzcsiuvaoeEAIOUMNKGR2345|ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦˊˇˋ˙|'
+    - xform/ /} {/
+    - xform/^/ {
+    - xform/$/}/

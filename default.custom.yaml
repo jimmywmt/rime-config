@@ -1,0 +1,17 @@
+patch:
+  schema_list:
+    - schema: double_liu_pinyin_flypy # 指定使用的輸入方案
+    - schema: luna_liu_pinyin_tw
+  menu/page_size: 9 # 候選項每頁顯示數量
+  key_binder/bindings:
+    - { when: has_menu, accept: 'Control+k', send: Page_Up }
+    - { when: has_menu, accept: 'Control+j', send: Page_Down }
+    - { when: has_menu, accept: 'Control+h', send: Left }
+    - { when: has_menu, accept: 'Control+l', send: Right }
+    - { when: has_menu, accept: 'Control+p', send: Up }
+    - { when: has_menu, accept: 'Control+n', send: Down }
+    - { when: always, accept: 'Control+Shift+1', select: .next }
+    - { when: always, accept: 'Control+Shift+2', toggle: ascii_mode }
+    - { when: always, accept: 'Control+Shift+3', toggle: full_shape }
+    - { when: always, accept: 'Control+Shift+4', toggle: simplification }
+    - { when: always, accept: 'Control+Shift+5', toggle: extended_charset }

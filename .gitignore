@@ -1,0 +1,14 @@
+# 排除 Rime 自動編譯與動態產生的二進位檔
+build/
+*.userdb/
+*.bin
+*.table
+
+# 排除機器專屬與本地狀態檔
+installation.yaml
+user.yaml
+sync/
+
+# 排除系統暫存
+.DS_Store
+*.tmp
